@@ -1,0 +1,313 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .main-screen {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            color: white;
+            z-index: 1;
+        }
+
+        .main-screen::before {
+            content: "";
+            position: absolute;
+            top: -20px; left: -20px; right: -20px; bottom: -20px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('fon.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(8px);
+            z-index: -1;
+        }
+
+        header {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 50px;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.1); 
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; }
+        .main-logo { height: 60px; border-radius: 8px; }
+        .brand-name { font-weight: bold; font-size: 20px; letter-spacing: 1px; }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        nav a:hover { color: #00b5a3; }
+
+        .search-section {
+            text-align: center;
+            margin: auto;
+            transform: translateY(-50px); 
+        }
+
+        .search-section h1 {
+            font-size: 56px;
+            margin-bottom: 10px; 
+            text-shadow: 2px 2px 15px rgba(0,0,0,0.6);
+        }
+
+        .search-section p {
+            font-size: 18px;
+            margin-bottom: 40px; 
+            opacity: 0.95;
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.15); 
+            backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 20px;
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input {
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            width: 180px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Стиль для календаря */
+        input[type="date"] {
+            cursor: pointer;
+            color: #666;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .swap-btn {
+            background: #00b5a3;
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s, transform 0.4s;
+        }
+
+        .swap-btn:hover {
+            background-color: #008f81;
+            transform: rotate(180deg);
+        }
+
+        .find-btn {
+            background-color: #00b5a3;
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .find-btn:hover {
+            background-color: #008f81;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 181, 163, 0.4);
+        }
+
+        .find-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 25px;
+            width: 350px;
+            border-radius: 20px;
+            color: #333;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px; top: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            transition: 0.2s;
+        }
+        .close-modal:hover { color: #333; }
+
+        .modal-header { font-weight: bold; font-size: 20px; margin-bottom: 15px; }
+
+        .search-container input {
+            width: 100% !important;
+            border: 1px solid #ddd !important;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            cursor: text !important;
+        }
+
+        .city-list { max-height: 300px; overflow-y: auto; }
+
+        .city-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .city-item:hover { background: #f5f5f5; color: #00b5a3; padding-left: 20px; }
+
+
+        /* Стили для страницы результатов */
+.results-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.results-container h2 {
+    color: #00b5a3;
+    font-size: 32px;
+    text-transform: uppercase;
+}
+
+.train-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.train-time {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 2;
+}
+
+.time-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.time {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+}
+
+.station {
+    font-size: 12px;
+    color: #888;
+}
+
+.duration {
+    text-align: center;
+    color: #bbb;
+    font-size: 12px;
+    min-width: 100px;
+}
+
+.line {
+    height: 1px;
+    background: #ddd;
+    position: relative;
+    margin-top: 5px;
+}
+
+.line::after {
+    content: '→';
+    position: absolute;
+    right: -5px;
+    top: -8px;
+}
+
+.train-info {
+    flex: 1.5;
+    padding: 0 20px;
+}
+
+.train-name {
+    display: block;
+    font-weight: bold;
+    color: #00b5a3;
+}
+
+.train-route {
+    font-size: 12px;
+    color: #888;
+}
+
+.train-classes {
+    flex: 2;
+    border-left: 1px solid #eee;
+    padding-left: 20px;
+}
+
+.class-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.price {
+    font-weight: bold;
+    color: #333;
+}
+
+.select-btn {
+    background: #00b5a3;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.select-btn:hover {
+    background: #008f81;
+}
